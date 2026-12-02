@@ -103,8 +103,8 @@ python scripts/compute_norm_stats.py \
     --repo_id $DATA_BASE_DIR/usim/train
 ```
 
-The recipe used in the paper (batch 64, 22000 steps = 2 epochs, frozen PaliGemma LLM,
-absolute actions; the final checkpoint is saved at step 21999):
+The recipe used in the paper (batch 64, 55000 steps = 5 epochs, frozen PaliGemma LLM,
+absolute actions; the final checkpoint is saved at step 55000):
 
 ```bash
 tmux new -s my_training "source .env && conda activate pi05 && \
@@ -124,7 +124,7 @@ python scripts/eval_action_mse.py \
     --config_name pi05_u0bot \
     --checkpoint_dir $MODEL_BASE_DIR/u0_pi05 \
     --test_repo_id $DATA_BASE_DIR/usim/test \
-    --save_csv_path results/eval_u0bot_test_pi05_2ep_abs.csv
+    --save_csv_path results/eval_u0bot_test_pi05_5ep_abs.csv
 ```
 
 Useful options: `--max_trajs 5` (first 5 trajectories), `--train_repo_id` (norm stats
@@ -139,10 +139,11 @@ The `results/` directory contains the per-trajectory CSVs produced by our runs
 
 | Checkpoint | CSV | Mean action MSE (simple avg) |
 |---|---|---|
-| π0.5 fine-tuned on USIM (2 epochs, released) | `results/eval_u0bot_test_pi05_2ep_abs.csv` | **0.0809** |
-| π0.5 base (not fine-tuned) | `results/eval_u0bot_test_pi05_pretrained.csv` | 0.1405 |
+| π0.5 fine-tuned on USIM (5 epochs, released) | `results/eval_u0bot_test_pi05_5ep_abs.csv` | **0.0794** |
+| π0.5 base (not fine-tuned) | `results/eval_u0bot_test_pretrained.csv` | 0.1405 |
 
-An additional delta-action variant run is released as-is: `results/eval_u0bot_test_pi05_2ep.csv`.
+The paper (Table 3) reports the weighted average of the released checkpoint
+(0.0861, the `weighted_avg` row in the CSV summary); the table above lists simple averages.
 
 ## 7. Inference
 

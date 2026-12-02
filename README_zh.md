@@ -65,9 +65,9 @@ python scripts/eval_action_mse.py \
 ```bash
 python scripts/eval_action_mse.py \
     --config_name pi05_u0bot \
-    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/21999 \
+    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/55000 \
     --test_repo_id $DATA_BASE_DIR/usim/test \
-    --save_csv_path results/eval_u0bot_test_pi05_2ep_abs.csv
+    --save_csv_path results/eval_u0bot_test_pi05_5ep_abs.csv
 
 # For base model, use the path below:
     --checkpoint_dir $MODEL_BASE_DIR/pi05_base/params
@@ -83,7 +83,7 @@ python scripts/eval_action_mse.py \
 ```bash
 python scripts/serve_policy.py \
     --config pi05_u0bot \
-    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/21999
+    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/55000
 ```
 
 ### 6.2 HTTP 推理服务（仿真闭环测评）
@@ -96,7 +96,7 @@ python scripts/serve_policy.py \
 pip install uvicorn fastapi json-numpy requests
 python scripts/inference_service_openpi.py \
     --config pi05_u0bot \
-    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/21999 \
+    --checkpoint_dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/55000 \
     --host 0.0.0.0 \
     --port 8000 \
     --debug-dir logs/gr00t
@@ -109,5 +109,5 @@ python scripts/launch_multi_gpu.py \
     --base-port 8000 \
     --gpus 0,1 \
     --config pi05_u0bot \
-    --checkpoint-dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/21999
+    --checkpoint-dir checkpoints/pi05_u0bot/u0bot_finetune_bs32/55000
 ```
